@@ -7,4 +7,4 @@ package com.example.sensors.data.dataclasses
 data class LinearAcceleration(
     val x: Float,
     val y: Float,
-    val z: Float) {}
+    val z: Float)

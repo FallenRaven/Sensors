@@ -7,4 +7,4 @@ package com.example.sensors.data.dataclasses
 data class GyroRotation (
     val axisX: Float,
     val axisY: Float,
-    val axisZ: Float) {}
+    val axisZ: Float)
