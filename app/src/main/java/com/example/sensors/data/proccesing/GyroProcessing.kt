@@ -4,7 +4,7 @@ import kotlin.math.atan2
 
 class GyroProcessing {
 
-    private val alphaFilter = 0.8f
+    private val alphaFilter = 0.1f
     private var lastOutput: Float = 0f
 
 
@@ -15,7 +15,7 @@ class GyroProcessing {
 
     fun process(linAccX: Float, linAccZ: Float, gyroRate: Float, dT: Float): Float {
 
-        val rawAngle = Math.toDegrees(atan2(-linAccX.toDouble(), -linAccZ.toDouble())).toFloat()
+        val rawAngle = Math.toDegrees(atan2(-linAccX.toDouble(), linAccZ.toDouble())).toFloat()
         val gyroAngel = lastOutput + (gyroRate * dT)
 
         lastOutput = (alphaFilter * rawAngle) + ((1 - alphaFilter) * gyroAngel)

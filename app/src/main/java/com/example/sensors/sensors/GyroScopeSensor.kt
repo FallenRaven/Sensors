@@ -6,6 +6,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import com.example.sensors.data.dataclasses.GyroRotation
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
@@ -23,7 +24,8 @@ fun GyroScopeOutput (context: Context): Flow<GyroRotation> = callbackFlow {
         override fun onAccuracyChanged(s: Sensor?, accuracy: Int) {}
     }
 
-    sm.registerListener(listener, sensor, 1000 / 13)
+    sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+    awaitClose { sm.unregisterListener(listener) }
 
 
 }

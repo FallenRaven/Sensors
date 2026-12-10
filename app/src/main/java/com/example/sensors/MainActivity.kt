@@ -6,12 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.sensors.ui.screens.TestScreen
+import com.example.sensors.ui.screens.MainScreen
 import com.example.sensors.ui.theme.SensorsTheme
+import com.example.sensors.ui.viewModel.SensorVM
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,26 +17,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SensorsTheme {
+                val sensorVM = SensorVM(this.applicationContext)
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TestScreen()
+                    MainScreen(sensorVM)
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SensorsTheme {
-        Greeting("Android")
-    }
-}

@@ -4,7 +4,7 @@ import kotlin.math.atan2
 
 class LinearAccelerationProcessing {
 
-    private val alphaFilter = 0.8f
+    private val alphaFilter = 0.1f
     private var lastOutput: Float = 0f
 
 
@@ -13,7 +13,7 @@ class LinearAccelerationProcessing {
     }
 
     fun process (linAccX: Float, linAccZ: Float): Float {
-        val rawAngle = Math.toDegrees(atan2(-linAccX.toDouble(), -linAccZ.toDouble())).toFloat()
+        val rawAngle = Math.toDegrees(atan2(-linAccX.toDouble(), linAccZ.toDouble())).toFloat()
 
         lastOutput = (alphaFilter * rawAngle) + ((1 - alphaFilter) * lastOutput)
 
